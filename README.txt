@@ -7,7 +7,7 @@
 - robot-avatar-192.png / robot-avatar-512.png: 홈 화면 로봇 아이콘
 
 연결 주소
-- https://script.google.com/macros/s/AKfycbx98KDgJkHfauIJB-Rgj0IEM9WyINO2LdljDoTEzAgyvdan-2jOGCiyvwHZRr5ayBXi/exec
+- https://script.google.com/macros/s/AKfycbxnJmeL1x9RidtUw9lE_Ph1oHZLIU_0WGFd35X94Hj5lhUG1S7oiYW5SD-kTsjKcSA/exec
 
 GitHub 업로드 방법
 1. GitHub에서 새 저장소를 만들거나 기존 저장소를 엽니다.
