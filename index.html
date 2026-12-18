@@ -3,11 +3,12 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <meta name="theme-color" content="#101D35">
-  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇">
-  <link rel="manifest" href="./manifest.webmanifest">
-  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png">
-  <title>종합방재센터 가이드북 AI 검색 봇</title>
+  <meta name="theme-color" content="#F9F2E4">
+  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇 Ver 6.2">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.2">
+  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=6.2">
+  <link rel="apple-touch-icon" href="./robot-avatar-192.png?v=6.2">
+  <title>종합방재센터 가이드북 AI 검색 봇 (Ver 6.2)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -15,9 +16,9 @@
       padding: 0;
       width: 100%;
       height: 100%;
-      background: #101D35;
-      color: #fff;
-      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #FCF8F0;
+      color: #3A2C22;
+      font-family: "Pretendard", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
       overflow: hidden;
     }
     .app {
@@ -31,63 +32,87 @@
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
-      padding: 12px 16px;
-      background: #162846;
-      border-bottom: 1px solid #29415f;
+      gap: 10px;
+      padding: 10px 14px;
+      background: linear-gradient(180deg, #F9F2E4 0%, #F0E3CC 100%);
+      border-bottom: 1.5px solid #D9C3A8;
       flex-shrink: 0;
       transition: padding 0.2s ease;
     }
     .header-left {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
     header img {
-      width: 42px;
-      height: 42px;
+      width: 38px;
+      height: 38px;
       object-fit: contain;
+      border-radius: 12px;
+      border: 1.5px solid #D9C3A8;
+      background: #FFFDF8;
       flex-shrink: 0;
     }
+    header .title-row {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
     header .title {
-      font-size: 15px;
-      font-weight: 700;
-      line-height: 1.35;
+      font-size: 14.5px;
+      font-weight: 800;
+      line-height: 1.3;
+      color: #3A2C22;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
+    }
+    .ver-pill {
+      font-size: 10.5px;
+      font-weight: 800;
+      color: #FFFFFF;
+      background: #C85E4B;
+      border-radius: 999px;
+      padding: 2px 7px;
+      flex-shrink: 0;
     }
     header .sub {
-      color: #b8c8dc;
+      color: #76604E;
       font-size: 11px;
-      margin-top: 3px;
+      margin-top: 2px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
     }
-    .toggle-header-btn {
+    .header-actions {
       display: inline-flex;
       align-items: center;
       gap: 6px;
+      flex-shrink: 0;
+    }
+    .toggle-header-btn, .refresh-app-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
       padding: 6px 10px;
-      border-radius: 8px;
-      border: 1px solid #3c5b82;
-      background: #1f375e;
-      color: #e6effa;
+      border-radius: 999px;
+      border: 1px solid #C9B29B;
+      background: #FFFDF8;
+      color: #3A2C22;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
       flex-shrink: 0;
       user-select: none;
     }
-    .toggle-header-btn:hover {
-      background: #294878;
+    .toggle-header-btn:hover, .refresh-app-btn:hover {
+      background: #F4E8D5;
     }
-    .toggle-header-btn:active {
+    .toggle-header-btn:active, .refresh-app-btn:active {
       transform: translateY(1px);
     }
-    /* 상단 헤더 감춤 상태: 높이만 접고 DOM 유지 + 우상단 복원 버튼 노출 */
     .app.header-collapsed header {
       display: none;
     }
@@ -99,15 +124,15 @@
       z-index: 9999;
       align-items: center;
       gap: 4px;
-      padding: 5px 9px;
+      padding: 5px 10px;
       border-radius: 999px;
-      border: 1px solid rgba(184, 200, 220, 0.45);
-      background: rgba(22, 40, 70, 0.88);
-      color: #e6effa;
+      border: 1px solid #C9B29B;
+      background: rgba(255, 253, 248, 0.94);
+      color: #3A2C22;
       font-size: 11px;
-      font-weight: 600;
+      font-weight: 700;
       cursor: pointer;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      box-shadow: 0 2px 8px rgba(111, 85, 64, 0.22);
       backdrop-filter: blur(4px);
     }
     .app.header-collapsed .restore-header-btn {
@@ -124,15 +149,15 @@
       width: 100%;
       height: 100%;
       border: 0;
-      background: #fff;
+      background: #FCF8F0;
     }
     .hint {
       padding: 7px 12px;
       text-align: center;
-      color: #c6d3e4;
+      color: #76604E;
       font-size: 11px;
-      background: #162846;
-      border-top: 1px solid #29415f;
+      background: #F6ECDC;
+      border-top: 1px solid #D9C3A8;
       flex-shrink: 0;
     }
   </style>
@@ -141,34 +166,45 @@
   <div class="app" id="appRoot">
     <header id="appHeader">
       <div class="header-left">
-        <img src="./robot-avatar-192.png" alt="방재센터 AI 로봇 아이콘">
-        <div>
-          <div class="title">종합방재센터 가이드북 AI 검색 봇</div>
+        <img src="./robot-avatar-192.png?v=6.2" alt="방재센터 AI 로봇 아이콘">
+        <div style="min-width:0;">
+          <div class="title-row">
+            <span class="title">종합방재센터 가이드북 AI 검색 봇</span>
+            <span class="ver-pill">Ver 6.2</span>
+          </div>
           <div class="sub">층수 · 구역 · 섹터 · 시설 · 설비 통합 검색</div>
         </div>
       </div>
-      <button type="button" class="toggle-header-btn" id="hideHeaderBtn" title="상단 헤더 감추기">
-        ▲ 상단 감추기
-      </button>
+      <div class="header-actions">
+        <button type="button" class="refresh-app-btn" id="forceRefreshBtn" title="최신 6.2 캐시 강제 갱신">
+          ↻ 최신화
+        </button>
+        <button type="button" class="toggle-header-btn" id="hideHeaderBtn" title="상단 헤더 감추기">
+          ▲ 상단 감추기
+        </button>
+      </div>
     </header>
     <button type="button" class="restore-header-btn" id="showHeaderBtn" title="상단 헤더 다시 보기">
       ▼ 상단 보기
     </button>
     <main>
       <iframe
-        src="https://script.google.com/macros/s/AKfycbz-jGcy3ItF7Rim65XIjz9f4q_aTHf_3SwE_Ed8N05Ajj_HR03VUhpvXaW3sEN5ReRxOA/exec"
+        id="botFrame"
+        src="https://script.google.com/macros/s/AKfycbz-jGcy3ItF7Rim65XIjz9f4q_aTHf_3SwE_Ed8N05Ajj_HR03VUhpvXaW3sEN5ReRxOA/exec?v=6.2"
         title="종합방재센터 가이드북 AI 검색 봇"
         allow="clipboard-read; clipboard-write"
         loading="eager">
       </iframe>
     </main>
-    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다.</div>
+    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다. · PWA 캐시 v6.2</div>
   </div>
   <script>
     (function () {
       const appRoot = document.getElementById("appRoot");
       const hideBtn = document.getElementById("hideHeaderBtn");
       const showBtn = document.getElementById("showHeaderBtn");
+      const refreshBtn = document.getElementById("forceRefreshBtn");
+      const iframeEl = document.getElementById("botFrame");
       const STORAGE_KEY = "bangjae_header_collapsed_v1";
 
       function setCollapsed(collapsed) {
@@ -190,13 +226,40 @@
 
       hideBtn.addEventListener("click", () => setCollapsed(true));
       showBtn.addEventListener("click", () => setCollapsed(false));
+
+      refreshBtn.addEventListener("click", async () => {
+        try {
+          if ("caches" in window) {
+            const keys = await caches.keys();
+            await Promise.all(keys.map((k) => caches.delete(k)));
+          }
+          if ("serviceWorker" in navigator) {
+            const regs = await navigator.serviceWorker.getRegistrations();
+            await Promise.all(regs.map((r) => r.update()));
+          }
+        } catch (e) {}
+        if (iframeEl) {
+          iframeEl.src = "https://script.google.com/macros/s/AKfycbz-jGcy3ItF7Rim65XIjz9f4q_aTHf_3SwE_Ed8N05Ajj_HR03VUhpvXaW3sEN5ReRxOA/exec?v=6.2&t=" + Date.now();
+        }
+        const url = new URL(window.location.href);
+        url.searchParams.set("v", "6.2");
+        window.location.replace(url.toString());
+      });
     })();
 
     if ("serviceWorker" in navigator) {
+      let swReloaded = false;
+      navigator.serviceWorker.addEventListener("controllerchange", () => {
+        if (swReloaded) return;
+        swReloaded = true;
+        window.location.reload();
+      });
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js").catch(err => {
-          console.warn("서비스 워커 등록 실패:", err);
-        });
+        navigator.serviceWorker.register("./sw.js?v=6.2", { updateViaCache: "none" })
+          .then((reg) => reg.update())
+          .catch((err) => {
+            console.warn("서비스 워커 등록 실패:", err);
+          });
       });
     }
   </script>
