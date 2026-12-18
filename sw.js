@@ -1,4 +1,4 @@
-const CACHE_NAME = "bangjae-ai-pwa-v6";
+const CACHE_NAME = "v6.2";
 const APP_FILES = [
   "./",
   "./index.html",
