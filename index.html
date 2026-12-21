@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F9F2E4">
-  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇 Ver 6.2">
-  <link rel="manifest" href="./manifest.webmanifest?v=6.2">
-  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=6.2">
-  <link rel="apple-touch-icon" href="./robot-avatar-192.png?v=6.2">
-  <title>종합방재센터 가이드북 AI 검색 봇 (Ver 6.2)</title>
+  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇 Ver 6.5.1">
+  <link rel="manifest" href="./manifest.webmanifest?v=6.5.1">
+  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=6.5.1">
+  <link rel="apple-touch-icon" href="./robot-avatar-192.png?v=6.5.1">
+  <title>종합방재센터 가이드북 AI 검색 봇 (Ver 6.5.1)</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -166,17 +166,17 @@
   <div class="app" id="appRoot">
     <header id="appHeader">
       <div class="header-left">
-        <img src="./robot-avatar-192.png?v=6.2" alt="방재센터 AI 로봇 아이콘">
+        <img src="./robot-avatar-192.png?v=6.5.1" alt="방재센터 AI 로봇 아이콘">
         <div style="min-width:0;">
           <div class="title-row">
             <span class="title">종합방재센터 가이드북 AI 검색 봇</span>
-            <span class="ver-pill">Ver 6.2</span>
+            <span class="ver-pill">Ver 6.5.1</span>
           </div>
           <div class="sub">층수 · 구역 · 섹터 · 시설 · 설비 통합 검색</div>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="refresh-app-btn" id="forceRefreshBtn" title="최신 6.2 캐시 강제 갱신">
+        <button type="button" class="refresh-app-btn" id="forceRefreshBtn" title="최신 6.5.1 캐시 강제 갱신">
           ↻ 최신화
         </button>
         <button type="button" class="toggle-header-btn" id="hideHeaderBtn" title="상단 헤더 감추기">
@@ -190,13 +190,13 @@
     <main>
       <iframe
         id="botFrame"
-        src="https://script.google.com/macros/s/AKfycbz-jGcy3ItF7Rim65XIjz9f4q_aTHf_3SwE_Ed8N05Ajj_HR03VUhpvXaW3sEN5ReRxOA/exec?v=6.2"
+        src="https://script.google.com/macros/s/AKfycbwD6o1oS0iXIhX8d6j5Y9EsY6Vc92-8HFm9Wl0d9utAia2561cPaZR5NMuCnR4MBO0gfg/exec?v=6.5.1"
         title="종합방재센터 가이드북 AI 검색 봇"
         allow="clipboard-read; clipboard-write"
         loading="eager">
       </iframe>
     </main>
-    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다. · PWA 캐시 v6.2</div>
+    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다. · PWA 캐시 v6.5.1</div>
   </div>
   <script>
     (function () {
@@ -239,10 +239,10 @@
           }
         } catch (e) {}
         if (iframeEl) {
-          iframeEl.src = "https://script.google.com/macros/s/AKfycbz-jGcy3ItF7Rim65XIjz9f4q_aTHf_3SwE_Ed8N05Ajj_HR03VUhpvXaW3sEN5ReRxOA/exec?v=6.2&t=" + Date.now();
+          iframeEl.src = "https://script.google.com/macros/s/AKfycbwD6o1oS0iXIhX8d6j5Y9EsY6Vc92-8HFm9Wl0d9utAia2561cPaZR5NMuCnR4MBO0gfg/exec?v=6.5.1&t=" + Date.now();
         }
         const url = new URL(window.location.href);
-        url.searchParams.set("v", "6.2");
+        url.searchParams.set("v", "6.5.1");
         window.location.replace(url.toString());
       });
     })();
@@ -255,7 +255,7 @@
         window.location.reload();
       });
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=6.2", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js?v=6.5.1", { updateViaCache: "none" })
           .then((reg) => reg.update())
           .catch((err) => {
             console.warn("서비스 워커 등록 실패:", err);
