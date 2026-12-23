@@ -4,11 +4,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#F9F2E4">
-  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇 Ver 6.5.3">
-  <link rel="manifest" href="./manifest.webmanifest?v=6.5.3">
-  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png?v=6.5.3">
-  <link rel="apple-touch-icon" href="./robot-avatar-192.png?v=6.5.3">
-  <title>종합방재센터 가이드북 AI 검색 봇 (Ver 6.5.3)</title>
+  <meta name="description" content="종합방재센터 가이드북 AI 검색 봇">
+  <link rel="manifest" href="./manifest.webmanifest">
+  <link rel="icon" type="image/png" sizes="192x192" href="./robot-avatar-192.png">
+  <link rel="apple-touch-icon" href="./robot-avatar-192.png">
+  <title>종합방재센터 가이드북 AI 검색 봇</title>
   <style>
     *, *::before, *::after { box-sizing: border-box; }
     html, body {
@@ -54,12 +54,6 @@
       background: #FFFDF8;
       flex-shrink: 0;
     }
-    header .title-row {
-      display: flex;
-      align-items: center;
-      gap: 6px;
-      min-width: 0;
-    }
     header .title {
       font-size: 14.5px;
       font-weight: 800;
@@ -68,15 +62,6 @@
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
-    }
-    .ver-pill {
-      font-size: 10.5px;
-      font-weight: 800;
-      color: #FFFFFF;
-      background: #C85E4B;
-      border-radius: 999px;
-      padding: 2px 7px;
-      flex-shrink: 0;
     }
     header .sub {
       color: #76604E;
@@ -166,17 +151,14 @@
   <div class="app" id="appRoot">
     <header id="appHeader">
       <div class="header-left">
-        <img src="./robot-avatar-192.png?v=6.5.3" alt="방재센터 AI 로봇 아이콘">
+        <img src="./robot-avatar-192.png" alt="방재센터 AI 로봇 아이콘">
         <div style="min-width:0;">
-          <div class="title-row">
-            <span class="title">종합방재센터 가이드북 AI 검색 봇</span>
-            <span class="ver-pill">Ver 6.5.3</span>
-          </div>
+          <div class="title">종합방재센터 가이드북 AI 검색 봇</div>
           <div class="sub">층수 · 구역 · 섹터 · 시설 · 설비 통합 검색</div>
         </div>
       </div>
       <div class="header-actions">
-        <button type="button" class="refresh-app-btn" id="forceRefreshBtn" title="최신 6.5.3 캐시 강제 갱신">
+        <button type="button" class="refresh-app-btn" id="forceRefreshBtn" title="최신 스크립트 캐시 강제 갱신">
           ↻ 최신화
         </button>
         <button type="button" class="toggle-header-btn" id="hideHeaderBtn" title="상단 헤더 감추기">
@@ -190,16 +172,17 @@
     <main>
       <iframe
         id="botFrame"
-        src="https://script.google.com/macros/s/AKfycbzWpDrs3t_zVpNnj-9iwieXSeQILAl_7YRYheJO4ti-nbEBW6-DjMiAbsQogpTlk9JNZQ/exec?v=6.5.3"
+        src="https://script.google.com/macros/s/AKfycbyBJ6EdyOGMlrlPj5MA4D7A4g2uY_gRmZt9LKlf1WwszTE0MKc02YB8BDmoeJnHf-6kXA/exec"
         title="종합방재센터 가이드북 AI 검색 봇"
         allow="clipboard-read; clipboard-write"
         loading="eager">
       </iframe>
     </main>
-    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다. · PWA 캐시 v6.5.3</div>
+    <div class="hint">AI 검색 기능은 인터넷 연결이 필요합니다. · 실시간 스크립트 연동</div>
   </div>
   <script>
     (function () {
+      const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyBJ6EdyOGMlrlPj5MA4D7A4g2uY_gRmZt9LKlf1WwszTE0MKc02YB8BDmoeJnHf-6kXA/exec";
       const appRoot = document.getElementById("appRoot");
       const hideBtn = document.getElementById("hideHeaderBtn");
       const showBtn = document.getElementById("showHeaderBtn");
@@ -239,11 +222,10 @@
           }
         } catch (e) {}
         if (iframeEl) {
-          iframeEl.src = "https://script.google.com/macros/s/AKfycbzWpDrs3t_zVpNnj-9iwieXSeQILAl_7YRYheJO4ti-nbEBW6-DjMiAbsQogpTlk9JNZQ/exec?v=6.5.3&t=" + Date.now();
+          const sep = SCRIPT_URL.includes("?") ? "&" : "?";
+          iframeEl.src = SCRIPT_URL + sep + "t=" + Date.now();
         }
-        const url = new URL(window.location.href);
-        url.searchParams.set("v", "6.5.3");
-        window.location.replace(url.toString());
+        window.location.reload();
       });
     })();
 
@@ -255,7 +237,7 @@
         window.location.reload();
       });
       window.addEventListener("load", () => {
-        navigator.serviceWorker.register("./sw.js?v=6.5.3", { updateViaCache: "none" })
+        navigator.serviceWorker.register("./sw.js", { updateViaCache: "none" })
           .then((reg) => reg.update())
           .catch((err) => {
             console.warn("서비스 워커 등록 실패:", err);
