@@ -1,4 +1,4 @@
-const CACHE_NAME = "v6.5.3";
+const CACHE_NAME = "guidebot-live-shell";
 const APP_FILES = [
   "./",
   "./index.html",
@@ -36,7 +36,7 @@ self.addEventListener("fetch", event => {
 
   if (isHtmlOrManifest) {
     event.respondWith(
-      fetch(request)
+      fetch(request, { cache: "no-store" })
         .then(response => {
           if (response && response.ok) {
             const copy = response.clone();
@@ -50,15 +50,14 @@ self.addEventListener("fetch", event => {
   }
 
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
-      return fetch(request).then(response => {
+    fetch(request)
+      .then(response => {
         if (response && response.ok) {
           const copy = response.clone();
           caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
         }
         return response;
-      });
-    })
+      })
+      .catch(() => caches.match(request))
   );
 });
